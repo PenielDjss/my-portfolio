@@ -1,7 +1,26 @@
+import { AboutSection } from "./sections/AboutSection"
+import { BlogSection } from "./sections/BlogSection"
+import { FaqSection } from "./sections/FaqSection"
+import { FeaturesSection } from "./sections/FeaturesSection"
+import { HeroSection } from "./sections/HeroSection"
+import { PricingSection } from "./sections/PricingSection"
+import { ServicesSection } from "./sections/ServicesSection"
+import { TestimonialsSection } from "./sections/TestimonialsSection"
+import { WorkSection } from "./sections/WorkSection"
+
+/** Page d'accueil — mêmes sections, dans le même ordre, que la page « Home » de Framer. */
 export default function HomePage() {
   return (
-    <div className="p-6">
-      <h1 className="text-lg font-medium">Accueil</h1>
-    </div>
+    <>
+      <HeroSection />
+      <AboutSection />
+      <FeaturesSection />
+      <ServicesSection />
+      <WorkSection />
+      <TestimonialsSection />
+      <BlogSection />
+      <PricingSection />
+      <FaqSection />
+    </>
   )
 }

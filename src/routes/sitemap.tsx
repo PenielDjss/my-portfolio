@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { HomeIcon } from "lucide-react"
+import { BriefcaseIcon, HomeIcon, MailIcon, NewspaperIcon } from "lucide-react"
 
 import { paths } from "./paths"
 
@@ -35,6 +35,9 @@ const sitemap: MenuItem[] = [
         icon: <HomeIcon />,
         active: true,
       },
+      { name: "Projets", path: paths.works, pathName: "works", selectionPrefix: "/works", icon: <BriefcaseIcon /> },
+      { name: "Blog", path: paths.blog, pathName: "blog", selectionPrefix: "/blog", icon: <NewspaperIcon /> },
+      { name: "Contact", path: paths.contact, pathName: "contact", icon: <MailIcon /> },
     ],
   },
 ]

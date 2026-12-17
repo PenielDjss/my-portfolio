@@ -1,13 +1,44 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* ------------------------------------------------------------------ */
+/* Design tokens repris du site Framer (Startify → portfolio Péniel)   */
+/* ------------------------------------------------------------------ */
+@theme {
+    /* Breakpoints Framer : phone < 810 ≤ tablet < 1200 ≤ desktop */
+    --breakpoint-tablet: 810px;
+    --breakpoint-desktop: 1200px;
+
+    /* Palette de base */
+    --color-ui-1: #ffffff;
+    --color-ui-2: rgb(230 230 230);
+    --color-text-primary: #000000;
+    --color-text-secondary: rgb(107 107 107);
+
+    /* Paires d'accents (foncé / clair) */
+    --color-beige-dark: rgb(143 103 64);
+    --color-beige-light: rgb(252 227 207);
+    --color-blue-dark: rgb(84 129 202);
+    --color-blue-light: rgb(182 221 250);
+    --color-purple-dark: rgb(115 77 216);
+    --color-purple-light: rgb(224 215 250);
+    --color-red-dark: rgb(164 96 97);
+    --color-red-light: rgb(250 215 215);
+    --color-green-dark: rgb(0 179 77);
+    --color-green-light: rgb(198 247 204);
+
+    /* Polices */
+    --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,86 +79,193 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Tokens shadcn mappés sur la palette Framer (thème clair uniquement) */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --popover: #ffffff;
+    --popover-foreground: #000000;
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+    --secondary: rgb(230 230 230);
+    --secondary-foreground: #000000;
+    --muted: rgb(230 230 230);
+    --muted-foreground: rgb(107 107 107);
+    --accent: rgb(230 230 230);
+    --accent-foreground: #000000;
+    --destructive: rgb(164 96 97);
+    --border: rgb(230 230 230);
+    --input: rgb(230 230 230);
+    --ring: rgb(107 107 107);
+    --chart-1: rgb(84 129 202);
+    --chart-2: rgb(115 77 216);
+    --chart-3: rgb(0 179 77);
+    --chart-4: rgb(143 103 64);
+    --chart-5: rgb(164 96 97);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: #ffffff;
+    --sidebar-foreground: #000000;
+    --sidebar-primary: #000000;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: rgb(230 230 230);
+    --sidebar-accent-foreground: #000000;
+    --sidebar-border: rgb(230 230 230);
+    --sidebar-ring: rgb(107 107 107);
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+/* ------------------------------------------------------------------ */
+/* Styles de texte Framer — Inter, line-height 1.2em, letter-spacing 0 */
+/* Titres : taille réduite sous 1200 px, taille pleine en desktop      */
+/* ------------------------------------------------------------------ */
+@utility text-h1 {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2em;
+    letter-spacing: 0;
+    @variant desktop {
+        font-size: 40px;
+    }
+}
+@utility text-h2 {
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2em;
+    letter-spacing: 0;
+    @variant desktop {
+        font-size: 30px;
+    }
+}
+@utility text-h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2em;
+    letter-spacing: 0;
+    @variant desktop {
+        font-size: 26px;
+    }
+}
+@utility text-h4 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2em;
+    letter-spacing: 0;
+}
+@utility text-body-s {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2em;
+    letter-spacing: 0;
+}
+@utility text-body-m {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2em;
+    letter-spacing: 0;
+}
+@utility text-body-m-bold {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2em;
+    letter-spacing: 0;
+}
+@utility text-body-l {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2em;
+    letter-spacing: 0;
+}
+@utility text-body-l-secondary {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2em;
+    letter-spacing: 0;
+    color: var(--color-text-secondary);
+}
+
+/* Mots d'accent en italique serif (« Instrument Serif ») */
+@utility text-accent-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Grands titres de section Framer : 54 px (phone), 56 px (tablet), 60 px (desktop) */
+@utility text-display {
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1.1em;
+    letter-spacing: -0.05em;
+    @variant tablet {
+        font-size: 56px;
+    }
+    @variant desktop {
+        font-size: 60px;
+    }
+}
+
+/* Bordures pointillées grises (2 px) utilisées partout dans le site Framer */
+@utility border-dashed-ui {
+    border-color: var(--color-ui-2);
+    border-style: dashed;
+}
+
+/* Flottement léger des pastilles de l'illustration des tarifs */
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Défilement infini des bandeaux (Ticker Framer) */
+@keyframes ticker-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+@keyframes ticker-right {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+    html {
+        @apply font-sans antialiased;
+        scroll-padding-top: 100px; /* compense la barre de navigation fixe */
+        font-optical-sizing: auto; /* Inter Display automatique sur les grandes tailles */
     }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
+    body {
+        @apply bg-background text-foreground;
     }
-  html {
-    @apply font-sans;
+    h1 {
+        @apply text-h1;
+    }
+    h2 {
+        @apply text-h2;
+    }
+    h3 {
+        @apply text-h3;
+    }
+    h4 {
+        @apply text-h4;
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
     }
 }
