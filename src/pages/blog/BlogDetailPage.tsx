@@ -5,6 +5,8 @@ import { BlogCardLarge } from "@/components/site/cards"
 import { RichText } from "@/components/site/RichText"
 import { Section } from "@/components/site/Section"
 import { SectionHeader } from "@/components/site/SectionHeader"
+import { ZoomableImage } from "@/components/site/ZoomableImage"
+import { useImageLightbox } from "@/hooks/useImageLightbox"
 import { blogPosts, getBlogPost } from "@/content/blog"
 import { blogDetailPage } from "@/content/pages"
 import Page404 from "@/pages/errors/Page404"
@@ -13,6 +15,10 @@ import Page404 from "@/pages/errors/Page404"
 export default function BlogDetailPage() {
   const { slug = "" } = useParams()
   const post = getBlogPost(slug)
+  // Images de l'article agrandissables (pas la couverture) : illustration et certificat
+  const { open: zoom, lightbox } = useImageLightbox(
+    post ? [post.image2, post.image3].filter((image): image is NonNullable<typeof image> => Boolean(image)) : [],
+  )
   if (!post) return <Page404 />
 
   const others = blogPosts.filter((p) => p.slug !== post.slug).slice(0, blogDetailPage.next.count)
@@ -40,7 +46,9 @@ export default function BlogDetailPage() {
         <RichText blocks={post.content1} className="max-w-[800px]" />
         {post.image2 && (
           <div className="h-[400px] w-full max-w-[800px] overflow-hidden rounded-[10px] tablet:h-[600px]">
-            <img
+            <ZoomableImage
+              onZoom={() => post.image2 && zoom(post.image2.src)}
+              wrapperClassName="size-full"
               src={post.image2.src}
               alt={post.image2.alt}
               loading="lazy"
@@ -56,7 +64,9 @@ export default function BlogDetailPage() {
         <RichText blocks={post.content2} className="max-w-[800px]" />
         {post.image3 && (
           <div className="h-[500px] w-full max-w-[800px] overflow-hidden rounded-[10px] tablet:h-[700px]">
-            <img
+            <ZoomableImage
+              onZoom={() => post.image3 && zoom(post.image3.src)}
+              wrapperClassName="size-full"
               src={post.image3.src}
               alt={post.image3.alt}
               loading="lazy"
@@ -86,6 +96,7 @@ export default function BlogDetailPage() {
           </div>
         </Section>
       )}
+      {lightbox}
     </>
   )
 }

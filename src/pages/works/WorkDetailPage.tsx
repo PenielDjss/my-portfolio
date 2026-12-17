@@ -7,6 +7,8 @@ import { RichText } from "@/components/site/RichText"
 import { Section } from "@/components/site/Section"
 import { SectionHeader } from "@/components/site/SectionHeader"
 import { Tag } from "@/components/site/Tag"
+import { ZoomableImage } from "@/components/site/ZoomableImage"
+import { useImageLightbox } from "@/hooks/useImageLightbox"
 import { TechStack } from "@/components/site/TechStack"
 import { workDetailPage } from "@/content/pages"
 import { getWork, works } from "@/content/works"
@@ -17,6 +19,16 @@ import { cn } from "@/lib/utils"
 export default function WorkDetailPage() {
   const { slug = "" } = useParams()
   const work = getWork(slug)
+  // Captures agrandissables (pas l'image d'en-tête) : galerie, visite guidée et image de contenu
+  const { open: zoom, lightbox } = useImageLightbox(
+    work
+      ? [
+          ...(work.gallery ?? []),
+          ...(work.image2 ? [work.image2] : []),
+          ...(work.showcase ?? []).map((item) => item.image),
+        ]
+      : [],
+  )
   if (!work) return <Page404 />
 
   const hero = work.heroImage ?? work.image1
@@ -81,11 +93,13 @@ export default function WorkDetailPage() {
           <div className="grid w-full max-w-[1120px] grid-cols-2 gap-1.5 rounded-[10px] bg-ui-2 p-1.5 desktop:grid-cols-4">
             {work.gallery.map((shot) => (
               <div key={shot.alt} className="flex justify-center rounded-[4px] bg-ui-1 p-4 tablet:p-6">
-                <img
+                <ZoomableImage
+                  onZoom={() => zoom(shot.src)}
+                  wrapperClassName="w-full max-w-[240px] rounded-[24px]"
                   src={shot.src}
                   alt={shot.alt}
                   loading="lazy"
-                  className="w-full max-w-[240px] rounded-[24px] shadow-[0px_4px_8px_0px_rgba(0,0,0,0.25)]"
+                  className="w-full rounded-[24px] shadow-[0px_4px_8px_0px_rgba(0,0,0,0.25)]"
                 />
               </div>
             ))}
@@ -93,7 +107,14 @@ export default function WorkDetailPage() {
         )}
         {work.image2 && (
           <div className="h-[400px] w-full max-w-[800px] overflow-hidden rounded-[10px] tablet:h-[600px]">
-            <img src={work.image2.src} alt={work.image2.alt} loading="lazy" className="size-full object-cover" />
+            <ZoomableImage
+              onZoom={() => work.image2 && zoom(work.image2.src)}
+              wrapperClassName="size-full"
+              src={work.image2.src}
+              alt={work.image2.alt}
+              loading="lazy"
+              className="size-full object-cover"
+            />
           </div>
         )}
       </section>
@@ -111,15 +132,24 @@ export default function WorkDetailPage() {
                 {item.format === "phone" ? (
                   // Capture mobile : centrée sur un fond blanc, comme les écrans de Kalè
                   <div className="flex justify-center rounded-[4px] bg-ui-1 p-6 tablet:p-10">
-                    <img
+                    <ZoomableImage
+                      onZoom={() => zoom(item.image.src)}
+                      wrapperClassName="w-full max-w-[320px] rounded-[24px]"
                       src={item.image.src}
                       alt={item.image.alt}
                       loading="lazy"
-                      className="w-full max-w-[320px] rounded-[24px] shadow-[0px_4px_8px_0px_rgba(0,0,0,0.25)]"
+                      className="w-full rounded-[24px] shadow-[0px_4px_8px_0px_rgba(0,0,0,0.25)]"
                     />
                   </div>
                 ) : (
-                  <img src={item.image.src} alt={item.image.alt} loading="lazy" className="w-full rounded-[4px]" />
+                  <ZoomableImage
+                    onZoom={() => zoom(item.image.src)}
+                    wrapperClassName="w-full rounded-[4px]"
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    loading="lazy"
+                    className="w-full rounded-[4px]"
+                  />
                 )}
               </figure>
             </div>
@@ -153,6 +183,7 @@ export default function WorkDetailPage() {
           ))}
         </div>
       </Section>
+      {lightbox}
     </>
   )
 }
