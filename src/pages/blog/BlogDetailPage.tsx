@@ -10,11 +10,13 @@ import { useImageLightbox } from "@/hooks/useImageLightbox"
 import { blogPosts, getBlogPost } from "@/content/blog"
 import { blogDetailPage } from "@/content/pages"
 import Page404 from "@/pages/errors/Page404"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 /** Page de détail d'un article (/blog/:slug). */
 export default function BlogDetailPage() {
   const { slug = "" } = useParams()
   const post = getBlogPost(slug)
+  usePageMeta(post ? { title: post.title, description: post.about } : null)
   // Images de l'article agrandissables (pas la couverture) : illustration et certificat
   const { open: zoom, lightbox } = useImageLightbox(
     post ? [post.image2, post.image3].filter((image): image is NonNullable<typeof image> => Boolean(image)) : [],

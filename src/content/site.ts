@@ -3,11 +3,14 @@
 import type { AccentTitle, Link } from "@/content/types"
 
 export const site = {
-  name: "Péniel",
+  name: "Péniel Djossou",
+  /** Adresse publique du site (canonique, aperçus de partage). */
+  url: "https://dev.penieldjossou.com",
   seo: {
-    title: "Péniel — Développeur Full Stack",
+    /** Titre complet de l'accueil ; les autres pages affichent « Titre | Péniel Djossou ». */
+    title: "Péniel Djossou — Développeur Full Stack à Cotonou, Bénin",
     description:
-      "Portfolio de Péniel, développeur Full Stack : applications web et mobiles rapides, évolutives et maintenables.",
+      "Portfolio de Péniel Orman Djossou, développeur Full Stack à Cotonou : applications web et mobiles rapides, évolutives et maintenables (Ezima, Kalè, Kobinoo).",
   },
 }
 

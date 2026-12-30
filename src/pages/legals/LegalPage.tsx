@@ -4,11 +4,14 @@ import { RichText } from "@/components/site/RichText"
 import { Tag } from "@/components/site/Tag"
 import { getLegalPage } from "@/content/legals"
 import Page404 from "@/pages/errors/Page404"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 /** Pages légales (/legals/:slug) : politique de confidentialité, mentions légales. */
 export default function LegalPage() {
   const { slug = "" } = useParams()
   const page = getLegalPage(slug)
+  // Encore le texte anglais du modèle : exclues des résultats de recherche
+  usePageMeta(page ? { title: page.title, noindex: true } : null)
   if (!page) return <Page404 />
 
   return (

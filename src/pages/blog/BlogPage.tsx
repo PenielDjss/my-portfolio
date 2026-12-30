@@ -7,9 +7,15 @@ import { useLoadMore } from "@/hooks/useLoadMore"
 import { SectionHeader } from "@/components/site/SectionHeader"
 import { blogPosts } from "@/content/blog"
 import { blogPage } from "@/content/pages"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 /** Page « Blog » (/blog) : tous les articles, 4 par 4, ou un message « à venir » s'il n'y en a pas encore. */
 export default function BlogPage() {
+  usePageMeta({
+    title: "Blog",
+    description:
+      "Réflexions, retours d’expérience et coulisses du travail de développeur de Péniel Djossou : IA, ERP, UX du paiement mobile en Afrique, frontend.",
+  })
   const { visible, hasMore, loadMore } = useLoadMore(blogPosts, blogPage.pageSize)
 
   return (

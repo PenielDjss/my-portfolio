@@ -14,11 +14,13 @@ import { workDetailPage } from "@/content/pages"
 import { getWork, works } from "@/content/works"
 import Page404 from "@/pages/errors/Page404"
 import { cn } from "@/lib/utils"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 /** Page de détail d'un projet (/works/:slug). */
 export default function WorkDetailPage() {
   const { slug = "" } = useParams()
   const work = getWork(slug)
+  usePageMeta(work ? { title: `${work.title} — ${work.tools}`, description: work.about } : null)
   // Captures agrandissables (pas l'image d'en-tête) : galerie, visite guidée et image de contenu
   const { open: zoom, lightbox } = useImageLightbox(
     work

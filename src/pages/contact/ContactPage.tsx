@@ -7,6 +7,7 @@ import { Tag } from "@/components/site/Tag"
 import { contactPage } from "@/content/pages"
 import { contact } from "@/content/site"
 import { FaqSection } from "@/pages/home/sections/FaqSection"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 const cardIcons = { phone: PhoneCallIcon, email: EnvelopeSimpleIcon, faq: QuestionIcon }
 
@@ -15,6 +16,11 @@ const fieldClasses =
 
 /** Page « Contact » : cartes, formulaire et FAQ. */
 export default function ContactPage() {
+  usePageMeta({
+    title: "Contact",
+    description:
+      "Un projet web ou mobile ? Contactez Péniel Djossou, développeur Full Stack à Cotonou : devis sur mesure après un appel découverte.",
+  })
   const { form } = contactPage
 
   // Pas de serveur d'envoi : on ouvre la messagerie du visiteur avec le message prérempli.
